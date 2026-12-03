@@ -22,7 +22,6 @@ import java.util.Map;
 import org.apache.maven.lifecycle.DefaultLifecycles;
 import org.apache.maven.lifecycle.Lifecycle;
 import org.apache.maven.plugin.MojoExecution;
-import org.codehaus.plexus.logging.console.ConsoleLogger;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -41,7 +40,7 @@ class ListTableDescriptorTest {
             defaultLifecyclesMap.put(
                     lifecycleName, new Lifecycle(lifecycleName, Collections.emptyList(), Collections.emptyMap()));
         }
-        defaultLifecycles = new DefaultLifecycles(defaultLifecyclesMap, new ConsoleLogger());
+        defaultLifecycles = new PhaseNamesTest.FixedLifecycles(defaultLifecyclesMap);
     }
 
     @Test

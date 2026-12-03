@@ -15,7 +15,6 @@
  */
 package org.codehaus.mojo.buildplan;
 
-import java.util.Collections;
 import java.util.List;
 
 import org.apache.maven.lifecycle.DefaultLifecycles;
@@ -23,7 +22,6 @@ import org.apache.maven.lifecycle.Lifecycle;
 import org.apache.maven.plugin.MojoExecution;
 import org.codehaus.mojo.buildplan.util.LinkedMultimap;
 import org.codehaus.mojo.buildplan.util.Multimap;
-import org.codehaus.plexus.logging.console.ConsoleLogger;
 
 import static org.codehaus.mojo.buildplan.util.Objects.firstNonNull;
 
@@ -50,11 +48,11 @@ public class Groups {
     public static class ByPhase {
 
         public static Multimap<String, MojoExecution> of(List<MojoExecution> plan) {
-            return of(plan, new Options(defaultLifecycles()));
+            return of(plan, new Options());
         }
 
         public static Multimap<String, MojoExecution> of(List<MojoExecution> executions, String phaseFilter) {
-            return of(executions, new Options(defaultLifecycles()).forPhase(phaseFilter));
+            return of(executions, new Options().forPhase(phaseFilter));
         }
 
         public static Multimap<String, MojoExecution> of(List<MojoExecution> executions, Options options) {
@@ -62,7 +60,7 @@ public class Groups {
             boolean notFiltering = options.phase == null || options.phase.isEmpty();
             for (MojoExecution execution : executions) {
                 String phase = firstNonNull(execution.getLifecyclePhase(), "<no phase>");
-                if (options.showingAllPhases) {
+                if (options.showingAllPhases && options.defaultLifecycles != null) {
                     Lifecycle lifecycle = options.defaultLifecycles.get(phase);
                     if (lifecycle != null) {
                         lifecycle
@@ -76,10 +74,6 @@ public class Groups {
             }
             return result;
         }
-
-        private static DefaultLifecycles defaultLifecycles() {
-            return new DefaultLifecycles(Collections.emptyMap(), new ConsoleLogger());
-        }
     }
 
     public static class Options {
@@ -89,6 +83,11 @@ public class Groups {
         private String phase;
         private boolean showingAllPhases;
         private boolean showingLifecycles;
+
+        /** Groups without the default lifecycles, so {@link #showingAllPhases()} has no effect. */
+        public Options() {
+            this(null);
+        }
 
         public Options(DefaultLifecycles defaultLifecycles) {
             this.defaultLifecycles = defaultLifecycles;

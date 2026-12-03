@@ -15,20 +15,49 @@
  */
 package org.codehaus.mojo.buildplan.display;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.apache.maven.lifecycle.DefaultLifecycles;
 import org.apache.maven.lifecycle.Lifecycle;
-import org.codehaus.plexus.logging.console.ConsoleLogger;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 class PhaseNamesTest {
+
+    /**
+     * A {@link DefaultLifecycles} over a fixed set of lifecycles. The constructor that accepts lifecycles takes a
+     * Plexus logger on Maven 3 and other arguments on Maven 4, so the lookups are answered here instead.
+     */
+    static class FixedLifecycles extends DefaultLifecycles {
+
+        private final Map<String, Lifecycle> lifecycles;
+
+        FixedLifecycles(Map<String, Lifecycle> lifecycles) {
+            this.lifecycles = lifecycles;
+        }
+
+        @Override
+        public List<Lifecycle> getLifeCycles() {
+            return new ArrayList<>(lifecycles.values());
+        }
+
+        @Override
+        public Lifecycle get(String phase) {
+            for (Lifecycle lifecycle : lifecycles.values()) {
+                if (lifecycle.getPhases().contains(phase)) {
+                    return lifecycle;
+                }
+            }
+            return null;
+        }
+    }
 
     /** The shape of Maven 4's {@code org.apache.maven.api.Lifecycle}, as far as the lookup touches it. */
     public interface ApiLifecycle {
@@ -73,7 +102,7 @@ class PhaseNamesTest {
             map.put(id, new Lifecycle(id, Collections.emptyList(), Collections.emptyMap()));
         }
         map.put(defaultLifecycle.getId(), defaultLifecycle);
-        return new DefaultLifecycles(map, new ConsoleLogger());
+        return new FixedLifecycles(map);
     }
 
     @Test
