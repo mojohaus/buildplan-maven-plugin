@@ -94,7 +94,7 @@ public class ReportMojo extends AbstractMavenReport {
         mainSink.header_();
 
         mainSink.table();
-        mainSink.tableRows(null, false);
+        mainSink.tableRows();
 
         mainSink.tableRow();
         tableHead(mainSink, LIFECYCLE);
