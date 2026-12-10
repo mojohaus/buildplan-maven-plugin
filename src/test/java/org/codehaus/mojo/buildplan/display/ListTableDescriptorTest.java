@@ -54,8 +54,8 @@ class ListTableDescriptorTest {
                 .setVersionSize(5);
 
         assertThat(descriptor.width())
-                .as("Each column size + (size needed for separators - ansi color code size)")
-                .isEqualTo(1 + 2 + 3 + 4 + 5 + (5 * TableDescriptor.SEPARATOR.length() - 8));
+                .as("Each column size + size needed for separators; the tests run without color")
+                .isEqualTo(1 + 2 + 3 + 4 + 5 + 5 * TableDescriptor.SEPARATOR.length());
     }
 
     @Test
