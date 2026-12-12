@@ -16,18 +16,30 @@
 package org.codehaus.mojo.buildplan;
 
 import java.io.File;
-import java.io.FileWriter;
 import java.io.IOException;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
+import java.nio.charset.Charset;
+import java.nio.file.Files;
+import java.nio.file.OpenOption;
+import java.nio.file.StandardOpenOption;
 
 import static java.lang.System.lineSeparator;
 
 class SynchronizedFileReporter {
 
     static synchronized void write(String output, File outputFile, boolean appendOutput) throws IOException {
-        try (FileWriter writer = new FileWriter(outputFile, appendOutput)) {
+        try (Writer writer = new OutputStreamWriter(
+                Files.newOutputStream(outputFile.toPath(), openOptions(appendOutput)), Charset.defaultCharset())) {
             writer.write(lineSeparator());
             writer.write(output);
             writer.write(lineSeparator());
         }
+    }
+
+    private static OpenOption[] openOptions(boolean appendOutput) {
+        return appendOutput
+                ? new OpenOption[] {StandardOpenOption.CREATE, StandardOpenOption.APPEND}
+                : new OpenOption[0];
     }
 }
