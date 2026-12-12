@@ -28,6 +28,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 class SkipTest {
 
     @Test
+    void list_skips_execution() throws Exception {
+        assertThat(executeSkipped(new ListMojo(null, null))).containsExactly("Skipping build plan execution.");
+    }
+
+    @Test
     void list_plugin_skips_execution() throws Exception {
         assertThat(executeSkipped(new ListPluginMojo(null, null))).containsExactly("Skipping build plan execution.");
     }
