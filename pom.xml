@@ -186,12 +186,14 @@
                 <exclude>jreleaser.yml</exclude>
                 <exclude>.gitpod.yml</exclude>
                 <!-- covered by the MojoHaus license set below -->
+                <exclude>src/test/java/org/codehaus/mojo/buildplan/OutputFileTest.java</exclude>
                 <exclude>src/test/java/org/codehaus/mojo/buildplan/SkipTest.java</exclude>
               </excludes>
             </licenseSet>
             <licenseSet>
               <header>src/license/mojohaus-header.txt</header>
               <includes>
+                <include>src/test/java/org/codehaus/mojo/buildplan/OutputFileTest.java</include>
                 <include>src/test/java/org/codehaus/mojo/buildplan/SkipTest.java</include>
               </includes>
             </licenseSet>
