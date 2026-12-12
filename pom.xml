@@ -253,8 +253,7 @@
                 <configuration>
                   <!-- the site plugins the report fixtures pin: resolved by the main build, so CI caches them -->
                   <extraArtifacts>
-                    <extraArtifact>org.apache.maven.plugins:maven-site-plugin:3.12.0:maven-plugin</extraArtifact>
-                    <extraArtifact>org.apache.maven.plugins:maven-site-plugin:4.0.0-M4:maven-plugin</extraArtifact>
+                    <extraArtifact>org.apache.maven.plugins:maven-site-plugin:3.22.0:maven-plugin</extraArtifact>
                   </extraArtifacts>
                 </configuration>
               </execution>
