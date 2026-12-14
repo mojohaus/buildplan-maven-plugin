@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<licensePluginReport goal="CHECK" timestamp="1796520605019">
-    <module artifactId="buildplan-maven-plugin" groupId="org.codehaus.mojo" version="2.4.1"/>
+<licensePluginReport goal="CHECK" timestamp="1797280294366">
+    <module artifactId="buildplan-maven-plugin" groupId="org.codehaus.mojo" version="2.4.2"/>
     <files>
         <file path="src/main/java/org/codehaus/mojo/buildplan/AbstractLifecycleMojo.java" result="PRESENT"/>
         <file path="src/main/java/org/codehaus/mojo/buildplan/Groups.java" result="PRESENT"/>
@@ -24,6 +24,7 @@
         <file path="src/main/java/org/codehaus/mojo/buildplan/util/Multimap.java" result="PRESENT"/>
         <file path="src/main/java/org/codehaus/mojo/buildplan/util/Objects.java" result="PRESENT"/>
         <file path="src/test/java/org/codehaus/mojo/buildplan/GroupsTest.java" result="PRESENT"/>
+        <file path="src/test/java/org/codehaus/mojo/buildplan/OutputFileTest.java" result="PRESENT"/>
         <file path="src/test/java/org/codehaus/mojo/buildplan/SkipTest.java" result="PRESENT"/>
         <file path="src/test/java/org/codehaus/mojo/buildplan/display/ListPhaseTableDescriptorTest.java" result="PRESENT"/>
         <file path="src/test/java/org/codehaus/mojo/buildplan/display/ListPluginTableDescriptorTest.java" result="PRESENT"/>
