@@ -1,8 +1,5 @@
 # Agent guide for buildplan-maven-plugin
 
-This file is for automated agents and human contributors working on this repository. It records
-what the code and the POMs do not make obvious.
-
 ## Layout
 
 - One module with the goals `list` (`ListMojo`), `list-phase` (`ListPhaseMojo`), `list-plugin`
@@ -15,10 +12,7 @@ what the code and the POMs do not make obvious.
 
 - Main code must use the Java 8 API: mojo-parent sets `mojo.java.target` to 8 and turns it into
   `maven.compiler.release`; this POM does not override it.
-- Spotless runs on JDK 17 and later only. It applies the formatting in `process-sources` on a local
-  build and checks it when the `CI` environment variable is set. It formats Java with
-  palantir-java-format and also reformats Markdown, so run `mvn spotless:apply` after editing the
-  README or this file.
+- On JDK 17+, `process-sources` formats Java (palantir-java-format) and Markdown locally and checks them when `CI` is set. Run `mvn spotless:apply` after Markdown edits.
 - `license-maven-plugin` checks the file headers during the build. The Java files carry an Apache
   2.0 header owned by Jean-Christophe Gay; keep each file's header as it is. New Java files take
   the MojoHaus header in `src/license/mojohaus-header.txt`; list each one under the second
@@ -33,6 +27,9 @@ what the code and the POMs do not make obvious.
 - `mvnw` pins the Maven version of the wrapper, in `.mvn/wrapper/maven-wrapper.properties`.
 
 ## Tests
+
+For lifecycle fixes, show the requested phases and compare the ordered goal executions, including
+execution IDs.
 
 - JUnit 5 and AssertJ. The unit tests (`*Test`) are in `src/test/java`, next to the code they test.
 - The integration tests are maven-invoker-plugin projects in `src/it/<name>`, with `invoker.properties`,
@@ -65,19 +62,17 @@ what the code and the POMs do not make obvious.
 
 ## Documentation updates
 
-A change that users or contributors can notice ships with the documentation it affects, in the
-same pull request. A refactor with no visible effect needs none.
+Update affected docs in the same PR for user or contributor changes. Internal refactors need no docs.
 
 - A new goal, parameter or default: the mojo Javadoc, which becomes the goal page, the goal list in
   `src/site/markdown/index.md`, and the goal entries in `src/site/site.xml`.
 - New or changed output or usage: the examples in `src/site/markdown/usage.md` and the basic
   usage in `README.md`. The page is plain Markdown: in the plugin declaration write
   `<version><!-- latest release --></version>`, and use a released version in the sample output.
-- A page added, removed or renamed: the menu in `src/site/site.xml`. Never rename a published
-  page; its URL is linked from elsewhere.
+- Update the menu in `src/site/site.xml` when pages change. Preserve published URLs.
 - The Maven or Java requirement, or how to build and release: `README.md`, and the requirement
   sentence in `src/site/markdown/index.md`.
-- A new convention, build gate or test fixture: this file.
+- Record new conventions, gates and fixtures here.
 
 Check the result with `mvn site` and open `target/site/index.html`.
 
