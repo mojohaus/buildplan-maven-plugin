@@ -16,7 +16,6 @@
 package org.codehaus.mojo.buildplan.display;
 
 import java.util.Collection;
-import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.Objects;
@@ -24,8 +23,6 @@ import java.util.Objects;
 import org.apache.maven.lifecycle.DefaultLifecycles;
 import org.apache.maven.lifecycle.Lifecycle;
 import org.apache.maven.plugin.MojoExecution;
-import org.codehaus.mojo.buildplan.util.LinkedMultimap;
-import org.codehaus.mojo.buildplan.util.Multimap;
 
 public abstract class AbstractTableDescriptor implements TableDescriptor {
 
@@ -34,42 +31,36 @@ public abstract class AbstractTableDescriptor implements TableDescriptor {
 
         Map<TableColumn, Integer> result = new EnumMap<>(TableColumn.class);
 
-        Multimap<TableColumn, Integer> count = new LinkedMultimap<>();
+        for (TableColumn column : TableColumn.values()) {
+            result.put(column, column.title().length());
+        }
         executions.stream()
                 .map(e -> new MojoExecutionDisplay(e, defaultLifecycles))
                 .forEach(execution -> {
                     for (TableColumn column : columns) {
                         switch (column) {
                             case ARTIFACT_ID:
-                                count.put(column, safeLength(execution.getArtifactId()));
+                                result.merge(column, safeLength(execution.getArtifactId()), Math::max);
                                 break;
                             case EXECUTION_ID:
-                                count.put(column, safeLength(execution.getExecutionId()));
+                                result.merge(column, safeLength(execution.getExecutionId()), Math::max);
                                 break;
                             case GOAL:
-                                count.put(column, safeLength(execution.getGoal()));
+                                result.merge(column, safeLength(execution.getGoal()), Math::max);
                                 break;
                             case PHASE:
-                                count.put(column, safeLength(execution.getPhase()));
+                                result.merge(column, safeLength(execution.getPhase()), Math::max);
                                 break;
                             case LIFECYCLE:
                                 Lifecycle lifecycle = defaultLifecycles.get(execution.getPhase());
-                                count.put(column, lifecycle == null ? 0 : safeLength(lifecycle.getId()));
+                                result.merge(column, lifecycle == null ? 0 : safeLength(lifecycle.getId()), Math::max);
                                 break;
                             case VERSION:
-                                count.put(column, safeLength(execution.getVersion()));
+                                result.merge(column, safeLength(execution.getVersion()), Math::max);
                                 break;
                         }
                     }
                 });
-        for (TableColumn column : TableColumn.values()) {
-            count.put(column, column.title().length());
-        }
-
-        for (TableColumn key : count.keySet()) {
-            result.put(key, Collections.max(count.get(key)));
-        }
-
         return result;
     }
 
