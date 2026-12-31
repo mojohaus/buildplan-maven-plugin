@@ -40,6 +40,8 @@
   </issueManagement>
 
   <properties>
+    <!-- Mojo Parent 98 pins Groovy 4.0.33, which cannot read JDK 28 class files. -->
+    <maven-invoker-plugin.groovy.version>4.0.34</maven-invoker-plugin.groovy.version>
     <sisuVersion>1.1.2</sisuVersion>
     <mavenVersion>3.9.16</mavenVersion>
     <doxia.version>2.2.0</doxia.version>
